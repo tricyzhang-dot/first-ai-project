@@ -26,7 +26,7 @@ The example is a draft seven-night New Zealand itinerary, not verified travel ad
 
 Changes are stored in the current browser via localStorage, not in GitHub. Storage for locally opened HTML files depends on the browser; export your plan before moving the file, clearing browser data or using another device. JSON export is provided, but a JSON import feature is not included in this first version.
 
-This repository is private; the website has not been published online.
+This repository is public. Open the live website at https://tricyzhang-dot.github.io/first-ai-project/ . GitHub Pages deploys from the main branch. Personal travel plans are stored locally in your browser.
 
 ## Learning the code
 
