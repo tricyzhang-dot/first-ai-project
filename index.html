@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wayfarer — Personal travel planner</title>
+<style>
+:root{--ink:#203c34;--muted:#61716a;--fog:#f3f2ed;--paper:#fffdfa;--line:#e2e5dc;--green:#215947;--mint:#e5efe5;--sun:#d4a25e;--shadow:0 8px 25px #203c340b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fog);color:var(--ink);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #a5cdbb;outline-offset:3px}
+button:disabled{opacity:.5;cursor:not-allowed}
+header{max-width:1140px;margin:0 auto;padding:22px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:750;letter-spacing:-.6px}
+.brand-mark{background:var(--green);color:white;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:19px}
+.utility{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:9px 14px;font-weight:600;white-space:nowrap}
+button:hover{background:#eaf0e8}
+.primary{background:var(--green);border-color:var(--green);color:white}
+.primary:hover{background:#174535}
+main{max-width:1140px;margin:auto;padding:0 28px 40px}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;background:#244b3d;color:white;border-radius:18px;padding:38px 34px;box-shadow:var(--shadow)}
+.hero h1{font:500 clamp(34px,5vw,56px)/1.12 Georgia,serif;letter-spacing:-1.5px;margin:8px 0}
+.hero p{margin:10px 0 0;color:#d9e6de}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#d3dfa9}
+.hero .btn-light{background:transparent;border-color:#739387;color:white}
+.hero .btn-light:hover{background:#376350}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 24px}
+.metric{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 19px;box-shadow:var(--shadow)}
+.metric span{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.metric strong{display:block;font-size:24px;font-weight:650;letter-spacing:-.6px;margin-top:4px;overflow-wrap:anywhere}
+.metric small{color:var(--muted)}
+.main-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr);gap:20px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+h2{font-size:20px;line-height:1.2;margin:0;font-weight:650}
+h3{font-size:17px;margin:3px 0;font-weight:650}
+.muted{color:var(--muted);font-size:13px}
+.day{display:grid;grid-template-columns:58px 1fr auto;gap:12px;padding:17px 0;border-top:1px solid var(--line);align-items:start}
+.day-number{background:var(--mint);border-radius:10px;color:var(--green);display:flex;flex-direction:column;align-items:center;justify-content:center;height:57px;font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.day-number b{font-size:22px;line-height:1.3;letter-spacing:0}
+.place{color:#467560;font-size:12px;font-weight:700;overflow-wrap:anywhere}
+.day p{margin:6px 0 0;font-size:14px;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
+.day h3{overflow-wrap:anywhere}
+.day-tools{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+.day-tools button{padding:5px 10px;font-size:12px}
+.day-price{font-size:14px;font-weight:700}
+.side{display:grid;gap:16px}
+.progress{background:#e5e9e2;height:8px;border-radius:10px;overflow:hidden;margin:13px 0 6px}
+.progress>div{background:#5b8872;height:100%;border-radius:10px;transition:width .2s}
+.check-row{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:11px 0}
+.check-row label{display:flex;align-items:center;gap:9px;flex:1;min-width:0;cursor:pointer;overflow-wrap:anywhere}
+.check-row input{width:18px;height:18px;flex:none;accent-color:var(--green)}
+.check-row input:checked+span{text-decoration:line-through;color:var(--muted)}
+.icon-btn{font-size:19px;line-height:1;border:0;background:none;padding:5px;color:var(--muted)}
+.inline-form{display:flex;gap:8px;margin-top:10px}
+.inline-form input{min-width:0;flex:1}
+input:not([type=checkbox]),textarea{width:100%;border:1px solid #cbd5cc;border-radius:8px;background:#fff;padding:10px 11px;color:var(--ink)}
+textarea{resize:vertical;min-height:95px}
+label.field{display:block;font-size:13px;font-weight:650;margin:13px 0}
+label.field input,label.field textarea{display:block;margin-top:5px;font-size:15px;font-weight:400}
+.cost-line{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:10px 0;border-top:1px solid var(--line)}
+.cost-line b{white-space:nowrap}
+.cost-line .good{color:var(--green)}.cost-line .over{color:#a24825}
+.empty{padding:24px 8px;color:var(--muted);text-align:center}
+footer{max-width:1140px;margin:0 auto;padding:0 28px 24px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+dialog{width:min(480px,calc(100% - 28px));border:1px solid var(--line);border-radius:16px;color:var(--ink);padding:24px;box-shadow:0 18px 60px #142c3e40}
+dialog::backdrop{background:#19332c88}
+.dialog-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+.danger{color:#a24825;margin-right:auto}
+.notice{font-size:12px;color:var(--muted);margin:10px 0 0}
+@media(max-width:750px){header{padding:16px}main{padding:0 15px 30px}.hero{padding:27px 20px;align-items:flex-start;flex-direction:column;gap:15px}.metrics{gap:7px}.metric{padding:11px}.metric strong{font-size:19px}.main-grid{grid-template-columns:1fr}.panel{padding:16px}footer{padding:0 16px 20px}}
+@media(max-width:400px){.brand{font-size:16px}.utility button{padding:8px;font-size:12px}.day{grid-template-columns:43px 1fr;gap:9px}.day-number{height:48px}.day-tools{grid-column:2;flex-direction:row;justify-content:space-between}.metric strong{font-size:17px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span class="brand-mark" aria-hidden="true">✦</span> Wayfarer</div><div class="utility"><button type="button" id="export">Export plan</button><button type="button" id="reset">Reset example</button></div></header>
+<main>
+<section class="hero" aria-labelledby="trip-title">
+<div><div class="eyebrow">My travel plan</div><h1 id="trip-title"></h1><p id="trip-summary"></p></div>
+<button class="btn-light" type="button" id="edit-trip">Edit trip</button>
+</section>
+<section class="metrics" aria-label="Trip summary">
+<div class="metric"><span>Trip length</span><strong id="length"></strong><small>Days in the itinerary</small></div>
+<div class="metric"><span>Estimated cost</span><strong id="estimate"></strong><small>Australian dollars</small></div>
+<div class="metric"><span>Budget remaining</span><strong id="remaining"></strong><small>Australian dollars</small></div>
+</section>
+<div class="main-grid">
+<section class="panel"><div class="panel-head"><h2>Itinerary</h2><button type="button" class="primary" id="add-day">+ Add day</button></div><div id="itinerary"></div></section>
+<aside class="side">
+<section class="panel"><div class="panel-head"><h2>Budget</h2><button type="button" id="edit-budget">Edit</button></div>
+<div class="cost-line"><span>Total budget</span><b id="budget"></b></div><div class="cost-line"><span>Itinerary estimates</span><b id="planned"></b></div><div class="cost-line"><span>Other expenses</span><b id="other"></b></div><div class="cost-line"><span>Remaining</span><b id="balance"></b></div>
+<div class="progress" role="progressbar" id="budget-meter" aria-label="Budget used" aria-valuemin="0" aria-valuemax="100"><div id="budget-fill"></div></div><p id="budget-status" class="notice"></p></section>
+<section class="panel"><div class="panel-head"><h2>Trip checklist</h2><span id="check-count" class="muted"></span></div><div id="checklist"></div>
+<form class="inline-form" id="check-form"><input id="new-check" aria-label="New checklist item" placeholder="Add a task…" required maxlength="100"><button type="submit" class="primary">Add</button></form></section>
+<section class="panel"><h2>Travel notes</h2><label class="field" for="trip-notes">Ideas and reminders<textarea id="trip-notes" placeholder="Add places, booking reminders or anything to remember…" maxlength="5000" rows="5"></textarea></label><p class="notice">Changes save automatically on this device.</p></section>
+</aside>
+</div>
+</main>
+<footer><span>Example itinerary and costs are editable; they are not confirmed bookings or quotes.</span><span role="status" id="save-status">Saved in this browser</span></footer>
+<dialog id="trip-dialog"><form id="trip-form"><h2>Edit trip</h2><label class="field">Trip name<input id="name-input" required maxlength="100"></label><label class="field">Dates or description<input id="desc-input" maxlength="150" placeholder="e.g. September 2027"></label><div class="dialog-actions"><button type="button" data-close="trip-dialog">Cancel</button><button type="submit" class="primary">Save trip</button></div></form></dialog>
+<dialog id="day-dialog"><form id="day-form"><h2 id="day-form-title">Add day</h2><label class="field">Location<input id="day-place" required maxlength="100" placeholder="e.g. Queenstown"></label><label class="field">Activity<input id="day-activity" required maxlength="150" placeholder="e.g. Ski day"></label><label class="field">Notes<textarea id="day-notes" maxlength="2000" placeholder="What do you want to do?"></textarea></label><label class="field">Estimated cost (AUD)<input type="number" id="day-cost" min="0" max="100000000" step=".01" required></label><div class="dialog-actions"><button type="button" class="danger" id="delete-day">Delete day</button><button type="button" data-close="day-dialog">Cancel</button><button type="submit" class="primary">Save day</button></div></form></dialog>
+<dialog id="budget-dialog"><form id="budget-form"><h2>Edit budget</h2><label class="field">Total budget (AUD)<input type="number" id="budget-input" min="0" max="100000000" step=".01" required></label><label class="field">Other expenses (AUD)<input type="number" id="other-input" min="0" max="100000000" step=".01" required></label><p class="notice">Include flights, insurance and expenses not already counted in each day.</p><div class="dialog-actions"><button type="button" data-close="budget-dialog">Cancel</button><button type="submit" class="primary">Save budget</button></div></form></dialog>
+<script>
+'use strict';
+const key='wayfarer-plan-v1';
+const $=id=>document.getElementById(id);
+function sample(){
+  return {name:'South Island escape',description:'New Zealand · Winter 2027 · 7 nights',budget:3500,other:900,notes:'Sample plan: aim for two ski days, a quiet lake stay and a relaxing hot spring visit. Check seasonal conditions, opening dates and booking availability before travelling.',
+  days:[{place:'Queenstown',activity:'Arrive and settle in',notes:'Unpack, explore the lakefront and have a relaxed dinner.',cost:210},{place:'Queenstown',activity:'Ski day 1',notes:'Allow time for equipment hire and transport.',cost:320},{place:'Queenstown',activity:'Ski day 2',notes:'Choose a ski area according to the conditions.',cost:320},{place:'Wānaka',activity:'A quiet lakeside stay',notes:'Drive to Wānaka and enjoy a relaxed afternoon by the lake.',cost:190},{place:'Lake Tekapo',activity:'Scenic road trip',notes:'Take breaks along the route and check winter road conditions.',cost:220},{place:'Lake Tekapo',activity:'Rest and hot pools',notes:'Allow plenty of time to relax; book ahead if needed.',cost:200},{place:'Christchurch',activity:'City and gardens',notes:'Explore at your own pace and prepare for departure.',cost:190},{place:'Christchurch',activity:'Fly home',notes:'Leave time for returning the car and airport check-in.',cost:60}],
+  checks:[{text:'Check flight options',done:false},{text:'Arrange travel insurance',done:false},{text:'Book accommodation',done:false},{text:'Check ski passes and equipment hire',done:false},{text:'Reserve a hire car',done:false}]};
+}
+function load(){try{const raw=localStorage.getItem(key); if(raw){const v=JSON.parse(raw);if(v&&typeof v.name==='string'&&Array.isArray(v.days)&&Array.isArray(v.checks))return v;}}catch(e){}return sample();}
+let state=load(), selectedDay=-1;
+const money=n=>new Intl.NumberFormat('en-AU',{style:'currency',currency:'AUD',maximumFractionDigits:2,minimumFractionDigits:0}).format(n);
+const totals=()=>{const days=state.days.reduce((s,d)=>s+Number(d.cost||0),0);const other=Number(state.other||0);const total=days+other;return {days,other,total,remaining:Number(state.budget||0)-total}};
+function save(){try{localStorage.setItem(key,JSON.stringify(state));$('save-status').textContent='Saved in this browser';}catch(e){$('save-status').textContent='Unable to save locally — export your plan to keep a copy.';}}
+function element(tag,cls,content){const el=document.createElement(tag);if(cls)el.className=cls;if(content!==undefined)el.textContent=content;return el;}
+function render(){
+ $('trip-title').textContent=state.name;$('trip-summary').textContent=state.description||'Your next adventure';
+ $('length').textContent=state.days.length+' '+(state.days.length===1?'day':'days');
+ const t=totals();
+ $('estimate').textContent=money(t.total);$('remaining').textContent=money(t.remaining);
+ $('budget').textContent=money(state.budget);$('planned').textContent=money(t.days);$('other').textContent=money(t.other);$('balance').textContent=money(t.remaining);$('balance').className=t.remaining<0?'over':'good';
+ const percent=state.budget>0?Math.round(100*t.total/state.budget):0;const meter=state.budget===0&&t.total>0?100:Math.min(100,percent);
+ $('budget-fill').style.width=meter+'%';$('budget-meter').setAttribute('aria-valuenow',meter);
+ $('budget-status').textContent=t.remaining<0?money(-t.remaining)+' over budget':state.budget===0?'Set a budget to begin tracking.':percent+'% of budget estimated';
+ const itinerary=$('itinerary');itinerary.replaceChildren();
+ if(!state.days.length)itinerary.append(element('p','empty','Start planning by adding your first day.'));
+ state.days.forEach((day,i)=>{
+  const row=element('article','day'), badge=element('div','day-number','Day');badge.append(element('b','',String(i+1).padStart(2,'0')));
+  const info=element('div');info.append(element('div','place',day.place),element('h3','',day.activity));if(day.notes)info.append(element('p','',day.notes));
+  const tools=element('div','day-tools');tools.append(element('div','day-price',money(day.cost)));
+  const edit=element('button','','Edit');edit.type='button';edit.setAttribute('aria-label','Edit day '+(i+1));edit.addEventListener('click',()=>openDay(i));tools.append(edit);
+  row.append(badge,info,tools);itinerary.append(row);
+ });
+ const list=$('checklist');list.replaceChildren();$('check-count').textContent=state.checks.filter(x=>x.done).length+' / '+state.checks.length+' done';
+ if(!state.checks.length)list.append(element('p','empty','Add a task to get started.'));
+ state.checks.forEach((item,i)=>{
+  const row=element('div','check-row'),label=element('label'),input=document.createElement('input');input.type='checkbox';input.checked=item.done;
+  input.addEventListener('change',()=>{item.done=input.checked;save();$('check-count').textContent=state.checks.filter(x=>x.done).length+' / '+state.checks.length+' done';});
+  label.append(input,element('span','',item.text));const del=element('button','icon-btn','×');del.type='button';del.setAttribute('aria-label','Remove '+item.text);del.addEventListener('click',()=>{state.checks.splice(i,1);save();render()});row.append(label,del);list.append(row);
+ });
+ $('trip-notes').value=state.notes||'';
+}
+function openDay(i){selectedDay=i;const d=i<0?{place:'',activity:'',notes:'',cost:0}:state.days[i];$('day-form-title').textContent=i<0?'Add day':'Edit day '+(i+1);$('day-place').value=d.place;$('day-activity').value=d.activity;$('day-notes').value=d.notes;$('day-cost').value=d.cost;$('delete-day').hidden=i<0;$('day-dialog').showModal();}
+function openTrip(){$('name-input').value=state.name;$('desc-input').value=state.description;$('trip-dialog').showModal();}
+function openBudget(){$('budget-input').value=state.budget;$('other-input').value=state.other;$('budget-dialog').showModal();}
+function change(dialog){$(dialog).close();save();render();}
+$('edit-trip').addEventListener('click',openTrip);$('edit-budget').addEventListener('click',openBudget);$('add-day').addEventListener('click',()=>openDay(-1));
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).close()));
+$('trip-form').addEventListener('submit',e=>{e.preventDefault();if(!$('name-input').value.trim())return;state.name=$('name-input').value.trim();state.description=$('desc-input').value.trim();change('trip-dialog');});
+$('day-form').addEventListener('submit',e=>{e.preventDefault();const d={place:$('day-place').value.trim(),activity:$('day-activity').value.trim(),notes:$('day-notes').value.trim(),cost:Number($('day-cost').value)};if(!d.place||!d.activity)return;if(selectedDay<0)state.days.push(d);else state.days[selectedDay]=d;change('day-dialog');});
+$('delete-day').addEventListener('click',()=>{if(selectedDay>=0&&confirm('Delete this day from your itinerary?')){state.days.splice(selectedDay,1);change('day-dialog');}});
+$('budget-form').addEventListener('submit',e=>{e.preventDefault();state.budget=Number($('budget-input').value);state.other=Number($('other-input').value);change('budget-dialog');});
+$('check-form').addEventListener('submit',e=>{e.preventDefault();const text=$('new-check').value.trim();if(!text)return;state.checks.push({text,done:false});$('new-check').value='';save();render();$('new-check').focus();});
+$('trip-notes').addEventListener('input',()=>{state.notes=$('trip-notes').value;save();});
+$('reset').addEventListener('click',()=>{if(confirm('Replace your current plan with the original sample? Export your plan first if you want to keep it.')){state=sample();save();render();}});
+$('export').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));const a=document.createElement('a');a.download='wayfarer-travel-plan.json';a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+render();save();
+</script>
+</body>
+</html>
